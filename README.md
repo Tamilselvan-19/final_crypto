@@ -1,5 +1,22 @@
 # 🚀 A Novel AI based Approach for Cryptocurrency Price Forecasting
 
+<div align="center">
+
+![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-2.x-000000?style=for-the-badge&logo=flask&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-Ensemble-189AB4?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+![API Keys](https://img.shields.io/badge/API%20Keys-None%20Required-brightgreen?style=for-the-badge)
+
+**A production-grade cryptocurrency price prediction system powered by a 7-model ensemble (LSTM · GRU · CNN-LSTM · Transformer · Temporal Fusion · XGBoost · Meta-Learner), free sentiment analysis, and an immutable blockchain prediction ledger.**
+
+[Features](#-features) · [Architecture](#-model-architecture) · [Quick Start](#-quick-start) · [API Reference](#-api-reference) · [Blockchain](#-blockchain-ledger)
+
+</div>
+
+---
+
 ## 📌 Overview
 
 CryptoSage AI is a no-API-key-required system that predicts short-term cryptocurrency prices by combining:
@@ -309,9 +326,18 @@ Contributions are welcome! Please:
 
 ---
 
+## 📄 License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+---
 
 ## 👤 Author
 
 **Tamilselvan** — [@Tamilselvan-19](https://github.com/Tamilselvan-19)
 
 ---
+
+<div align="center">
+  <sub>Built with ❤️ using TensorFlow · XGBoost · Flask · CoinGecko · yfinance</sub>
+</div>
