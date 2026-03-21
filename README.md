@@ -326,12 +326,6 @@ Contributions are welcome! Please:
 
 ---
 
-## 📄 License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
-
----
-
 ## 👤 Author
 
 **Tamilselvan** — [@Tamilselvan-19](https://github.com/Tamilselvan-19)
