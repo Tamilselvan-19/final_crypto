@@ -1,5 +1,5 @@
 # 🚀 A Novel AI based Approach for Cryptocurrency Price Forecasting
-
+**Live:** https://cryptocurrency-price-forecasting-final.onrender.com/
 <div align="center">
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
