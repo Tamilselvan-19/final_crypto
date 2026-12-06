@@ -328,6 +328,247 @@
             padding: 5px;
             border-radius: 4px;
         }
+
+        /* ===== Model training panel ===== */
+        .train-panel {
+            margin: 10px auto 25px;
+            padding: 22px;
+            border-radius: 14px;
+            background: rgba(0,0,0,0.28);
+            border: 1px solid rgba(0,198,255,0.22);
+        }
+
+        .train-panel-head {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .train-panel-head h3 {
+            text-align: left;
+            margin: 0 0 4px;
+        }
+
+        .train-sub {
+            color: rgba(255,255,255,0.6);
+            font-size: 12px;
+            max-width: 640px;
+            line-height: 1.5;
+        }
+
+        .train-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .epochs-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: rgba(255,255,255,0.65);
+        }
+
+        .epochs-label input {
+            width: 70px;
+            padding: 9px;
+            text-align: center;
+        }
+
+        button.train-btn {
+            background: linear-gradient(135deg, #7f5af0, #00c6ff);
+            color: white;
+            padding: 12px 22px;
+            box-shadow: 0 6px 18px rgba(127, 90, 240, 0.35);
+        }
+
+        button.train-btn:hover {
+            background: linear-gradient(135deg, #6b47db, #00a2d4);
+        }
+
+        button.train-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.65;
+            transform: none;
+        }
+
+        .train-status-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            font-size: 13px;
+        }
+
+        .train-badge {
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            background: rgba(255,255,255,0.12);
+            color: rgba(255,255,255,0.7);
+        }
+
+        .train-badge.running {
+            background: rgba(0,198,255,0.18);
+            color: #00c6ff;
+            animation: train-pulse 1.4s ease-in-out infinite;
+        }
+
+        .train-badge.success { background: rgba(0,184,148,0.2); color: #00e0b0; }
+        .train-badge.failed { background: rgba(255,107,107,0.2); color: #ff8a8a; }
+
+        @keyframes train-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+        }
+
+        .train-percent {
+            margin-left: auto;
+            font-weight: 800;
+            color: #00c6ff;
+            font-size: 15px;
+        }
+
+        .progress-track {
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.09);
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #7f5af0, #00c6ff);
+            transition: width 0.6s ease;
+        }
+
+        .progress-fill.running {
+            background-image: linear-gradient(
+                45deg,
+                rgba(255,255,255,0.15) 25%, transparent 25%,
+                transparent 50%, rgba(255,255,255,0.15) 50%,
+                rgba(255,255,255,0.15) 75%, transparent 75%, transparent
+            ), linear-gradient(90deg, #7f5af0, #00c6ff);
+            background-size: 22px 22px, 100% 100%;
+            animation: progress-stripes 0.9s linear infinite;
+        }
+
+        @keyframes progress-stripes {
+            from { background-position: 0 0, 0 0; }
+            to { background-position: 22px 0, 0 0; }
+        }
+
+        .train-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.55);
+        }
+
+        .train-error {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: rgba(255,80,80,0.12);
+            border: 1px solid rgba(255,107,107,0.3);
+            color: #ff9b9b;
+            font-size: 12px;
+            white-space: pre-wrap;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .metrics-grid[hidden] {
+            display: none;
+        }
+
+        .metric-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            padding: 12px 10px;
+            text-align: center;
+        }
+
+        .metric-label {
+            font-size: 9.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 5px;
+        }
+
+        .metric-value {
+            font-size: 18px;
+            font-weight: 800;
+            color: #00e0b0;
+        }
+
+        .metrics-footnote {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .log-details {
+            margin-top: 16px;
+        }
+
+        .log-details summary {
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.75);
+            padding: 6px 0;
+            user-select: none;
+        }
+
+        .log-details summary span {
+            color: rgba(255,255,255,0.4);
+            font-weight: 400;
+        }
+
+        .train-log {
+            margin-top: 8px;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 11.5px;
+            line-height: 1.5;
+            color: #bff7e6;
+            background: #040a11;
+            border: 1px solid rgba(0,198,255,0.18);
+            border-radius: 10px;
+            padding: 14px;
+            max-height: 340px;
+            overflow: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        @media (max-width: 640px) {
+            .train-percent { margin-left: 0; }
+        }
     </style>
 </head>
 
@@ -343,10 +584,57 @@
         </p>
 
         <form method="POST">
-            <input type="text" name="stock" placeholder="BTC-USD" value="{{ result.symbol if result else '' }}" required>
+            <input type="text" name="stock" placeholder="{{ trained_symbol }}" value="{{ result.symbol if result else trained_symbol }}" required>
             <input type="number" name="no_of_days" placeholder="Days (1-30)" min="1" max="30" value="7" required>
             <button type="submit">🔮 Predict</button>
         </form>
+        <p class="subtitle" style="font-size: 12px;">
+            Model trained on <strong>{{ trained_symbol }}</strong> · bare tickers like
+            <code>BTC</code> are treated as <code>BTC-USD</code>
+        </p>
+
+        <!-- ================= MODEL TRAINING ================= -->
+        <div class="train-panel" id="train-panel">
+            <div class="train-panel-head">
+                <div>
+                    <h3>🧠 Model Training</h3>
+                    <p class="train-sub">
+                        Retrain all 5 neural networks + XGBoost + meta-ensemble on fresh BTC-USD data.
+                        Training runs in the background and the new weights are loaded automatically when it finishes.
+                    </p>
+                </div>
+                <div class="train-controls">
+                    <label class="epochs-label" for="train-epochs">
+                        Epochs
+                        <input type="number" id="train-epochs" min="1" max="50" value="12">
+                    </label>
+                    <button type="button" id="train-btn" class="train-btn">🚀 Train Models</button>
+                </div>
+            </div>
+
+            <div class="train-status-line">
+                <span id="train-badge" class="train-badge">Idle</span>
+                <span id="train-message">No training run yet</span>
+                <span id="train-percent" class="train-percent">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="train-progress" class="progress-fill"></div>
+            </div>
+
+            <div class="train-meta">
+                <span id="train-stage">Stage: —</span>
+                <span id="train-elapsed"></span>
+            </div>
+
+            <div id="train-error" class="train-error" hidden></div>
+            <div id="train-metrics" class="metrics-grid" hidden></div>
+
+            <details class="log-details" open>
+                <summary>📜 Live Training Output <span id="train-log-count"></span></summary>
+                <pre id="train-log" class="train-log">No training output yet.</pre>
+            </details>
+        </div>
 
         {% if error %}
             <div class="error">⚠️ {{ error }}</div>
@@ -607,6 +895,239 @@
         {% endif %}
     </div>
 </div>
+
+<script>
+(function () {
+    "use strict";
+
+    const btn = document.getElementById("train-btn");
+    const epochsInput = document.getElementById("train-epochs");
+    const badge = document.getElementById("train-badge");
+    const message = document.getElementById("train-message");
+    const percentEl = document.getElementById("train-percent");
+    const fill = document.getElementById("train-progress");
+    const stageEl = document.getElementById("train-stage");
+    const elapsedEl = document.getElementById("train-elapsed");
+    const errorEl = document.getElementById("train-error");
+    const metricsEl = document.getElementById("train-metrics");
+    const logEl = document.getElementById("train-log");
+    const logCountEl = document.getElementById("train-log-count");
+
+    let pollTimer = null;
+    let loadedOnce = false;
+    let epochsTouched = false;
+    let lastStatus = null;
+
+    const STATUS_LABELS = {
+        idle: "Idle",
+        running: "Training",
+        success: "Success",
+        failed: "Failed"
+    };
+
+    function formatDuration(totalSeconds) {
+        const s = Math.max(0, Math.round(totalSeconds));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const sec = s % 60;
+        if (h > 0) return h + "h " + String(m).padStart(2, "0") + "m";
+        if (m > 0) return m + "m " + String(sec).padStart(2, "0") + "s";
+        return sec + "s";
+    }
+
+    function money(value) {
+        const n = Number(value);
+        if (!isFinite(n)) return "—";
+        return "$" + n.toLocaleString(undefined, { maximumFractionDigits: 2 });
+    }
+
+    function pct(value, digits) {
+        const n = Number(value);
+        if (!isFinite(n)) return "—";
+        return (n * 100).toFixed(digits == null ? 2 : digits) + "%";
+    }
+
+    function renderMetrics(metrics) {
+        if (!metrics) {
+            metricsEl.hidden = true;
+            metricsEl.innerHTML = "";
+            return;
+        }
+
+        const cards = [
+            ["R² Score", pct(metrics.r2, 2)],
+            ["MAPE", pct(metrics.mape, 2)],
+            ["Directional", pct(metrics.directional_accuracy, 1)],
+            ["F1 Score", pct(metrics.f1, 1)],
+            ["MAE", money(metrics.mae)],
+            ["RMSE", money(metrics.rmse)]
+        ];
+
+        const footnote = [
+            metrics.symbol || "BTC-USD",
+            (metrics.train_samples || 0) + " train / " +
+            (metrics.meta_samples || 0) + " meta / " +
+            (metrics.test_samples || 0) + " test samples",
+            "trained " + (metrics.trained_at || "—").replace("T", " "),
+            metrics.duration_seconds ? "in " + formatDuration(metrics.duration_seconds) : ""
+        ].filter(Boolean).join(" · ");
+
+        metricsEl.innerHTML =
+            cards.map(function (c) {
+                return '<div class="metric-card">' +
+                    '<div class="metric-label">' + c[0] + '</div>' +
+                    '<div class="metric-value">' + c[1] + '</div>' +
+                    '</div>';
+            }).join("") +
+            '<div class="metrics-footnote">Held-out test set · ' + footnote + '</div>';
+
+        metricsEl.hidden = false;
+    }
+
+    function render(state) {
+        const status = state.status || "idle";
+        lastStatus = status;
+
+        badge.textContent = STATUS_LABELS[status] || status;
+        badge.className = "train-badge" + (status === "idle" ? "" : " " + status);
+
+        const progress = Math.max(0, Math.min(100, Number(state.progress) || 0));
+        fill.style.width = progress + "%";
+        fill.classList.toggle("running", status === "running");
+        percentEl.textContent = Math.round(progress) + "%";
+
+        if (status === "running") {
+            message.textContent = state.message || "Training...";
+        } else if (status === "success") {
+            message.textContent = state.message || "Training complete — new models loaded";
+        } else if (status === "failed") {
+            message.textContent = state.message || "Training failed";
+        } else {
+            message.textContent = state.message || "No training run yet";
+        }
+
+        stageEl.textContent = "Stage: " + (state.stage || "—");
+
+        if (status === "running") {
+            btn.disabled = true;
+            btn.textContent = "⏳ Training...";
+            epochsInput.disabled = true;
+        } else {
+            btn.disabled = false;
+            btn.textContent = status === "success" ? "🔁 Train Again" : "🚀 Train Models";
+            epochsInput.disabled = false;
+        }
+
+        if (state.started_at) {
+            const end = state.finished_at ? new Date(state.finished_at) : new Date();
+            const seconds = (end - new Date(state.started_at)) / 1000;
+            elapsedEl.textContent = (status === "running" ? "Elapsed: " : "Duration: ") +
+                formatDuration(seconds);
+        } else {
+            elapsedEl.textContent = "";
+        }
+
+        if (state.error) {
+            errorEl.hidden = false;
+            errorEl.textContent = "⚠️ " + state.error;
+        } else {
+            errorEl.hidden = true;
+            errorEl.textContent = "";
+        }
+
+        renderMetrics(state.metrics);
+
+        if (!loadedOnce && !epochsTouched && state.default_epochs) {
+            epochsInput.value = state.default_epochs;
+        }
+        loadedOnce = true;
+
+        if (Array.isArray(state.logs)) {
+            const atBottom = logEl.scrollHeight - logEl.scrollTop - logEl.clientHeight < 80;
+            const text = state.logs.length ? state.logs.join("\n") : "No training output yet.";
+            if (logEl.textContent !== text) {
+                logEl.textContent = text;
+            }
+            logCountEl.textContent = state.log_count
+                ? "(" + state.log_count + " lines)"
+                : "";
+            if (atBottom || status === "running") {
+                logEl.scrollTop = logEl.scrollHeight;
+            }
+        }
+
+        if (status === "running") {
+            schedulePoll();
+        } else {
+            stopPolling();
+        }
+    }
+
+    function schedulePoll() {
+        if (pollTimer) return;
+        pollTimer = window.setTimeout(pollStatus, 1500);
+    }
+
+    function stopPolling() {
+        if (pollTimer) {
+            window.clearTimeout(pollTimer);
+            pollTimer = null;
+        }
+    }
+
+    async function pollStatus() {
+        pollTimer = null;
+        try {
+            const response = await fetch("/api/train/status", { cache: "no-store" });
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            render(await response.json());
+        } catch (err) {
+            // Transient failure (server restarting, network hiccup) — retry.
+            schedulePoll();
+        }
+    }
+
+    async function startTraining() {
+        const epochs = parseInt(epochsInput.value, 10);
+        if (!Number.isFinite(epochs) || epochs < 1 || epochs > 50) {
+            errorEl.hidden = false;
+            errorEl.textContent = "⚠️ Epochs must be between 1 and 50.";
+            return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "⏳ Starting...";
+        errorEl.hidden = true;
+
+        try {
+            const response = await fetch("/api/train", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ epochs: epochs })
+            });
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || "Could not start training");
+            }
+            await pollStatus();
+        } catch (err) {
+            btn.disabled = false;
+            btn.textContent = "🚀 Train Models";
+            errorEl.hidden = false;
+            errorEl.textContent = "⚠️ " + err.message;
+        }
+    }
+
+    epochsInput.addEventListener("input", function () {
+        epochsTouched = true;
+    });
+
+    btn.addEventListener("click", startTraining);
+
+    // Resume showing a run that is already in progress (e.g. page reload).
+    pollStatus();
+})();
+</script>
 
 </body>
 </html>

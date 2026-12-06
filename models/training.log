@@ -1,0 +1,175 @@
+============================================================
+CRYPTO AI TRAINING SYSTEM - NO API KEYS NEEDED
+============================================================
+Symbol: BTC-USD | Epochs: 12 | Window: 90
+Downloading BTC-USD OHLCV data (attempt 1/3)...
+Downloaded 4358 daily candles (2015-01-01 → 2026-12-06)
+Calculating technical indicators...
+Fetching free sentiment data...
+Sentiment: Bullish 📈 (64%) from CoinGecko Community
+Usable rows after indicators: 4329
+Training samples : 3391
+Meta samples     : 424
+Test samples     : 424
+Features         : 18
+Training LSTM (12 epochs)...
+C:\Users\Asus\crypto-venv\Lib\site-packages\keras\src\layers\rnn\rnn.py:200: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
+  super().__init__(**kwargs)
+Epoch 1/12
+96/96 - 16s - 166ms/step - loss: 0.0059 - val_loss: 0.0256
+Epoch 2/12
+96/96 - 10s - 107ms/step - loss: 0.0020 - val_loss: 0.0137
+Epoch 3/12
+96/96 - 11s - 110ms/step - loss: 0.0015 - val_loss: 0.0083
+Epoch 4/12
+96/96 - 9s - 98ms/step - loss: 0.0012 - val_loss: 0.0058
+Epoch 5/12
+96/96 - 10s - 101ms/step - loss: 9.5400e-04 - val_loss: 0.0038
+Epoch 6/12
+96/96 - 10s - 107ms/step - loss: 8.3900e-04 - val_loss: 0.0025
+Epoch 7/12
+96/96 - 9s - 99ms/step - loss: 7.5154e-04 - val_loss: 0.0036
+Epoch 8/12
+96/96 - 11s - 110ms/step - loss: 7.4811e-04 - val_loss: 0.0025
+Epoch 9/12
+96/96 - 10s - 108ms/step - loss: 7.1806e-04 - val_loss: 0.0027
+Epoch 10/12
+96/96 - 9s - 99ms/step - loss: 6.2783e-04 - val_loss: 0.0029
+Epoch 11/12
+96/96 - 10s - 109ms/step - loss: 5.8444e-04 - val_loss: 0.0028
+Epoch 12/12
+96/96 - 10s - 104ms/step - loss: 6.8577e-04 - val_loss: 0.0036
+Epoch 12: early stopping
+Restoring model weights from the end of the best epoch: 8.
+✓ LSTM trained
+Training GRU (12 epochs)...
+Epoch 1/12
+96/96 - 15s - 156ms/step - loss: 0.0095 - val_loss: 0.0170
+Epoch 2/12
+96/96 - 9s - 91ms/step - loss: 0.0032 - val_loss: 0.0071
+Epoch 3/12
+96/96 - 9s - 93ms/step - loss: 0.0020 - val_loss: 0.0040
+Epoch 4/12
+96/96 - 8s - 84ms/step - loss: 0.0013 - val_loss: 0.0026
+Epoch 5/12
+96/96 - 9s - 89ms/step - loss: 0.0012 - val_loss: 0.0021
+Epoch 6/12
+96/96 - 9s - 91ms/step - loss: 0.0011 - val_loss: 0.0014
+Epoch 7/12
+96/96 - 8s - 88ms/step - loss: 9.7494e-04 - val_loss: 8.9499e-04
+Epoch 8/12
+96/96 - 8s - 83ms/step - loss: 9.4766e-04 - val_loss: 0.0011
+Epoch 9/12
+96/96 - 9s - 90ms/step - loss: 8.7777e-04 - val_loss: 0.0012
+Epoch 10/12
+96/96 - 9s - 93ms/step - loss: 8.6639e-04 - val_loss: 0.0013
+Epoch 11/12
+96/96 - 9s - 91ms/step - loss: 7.6893e-04 - val_loss: 0.0010
+Epoch 11: early stopping
+Restoring model weights from the end of the best epoch: 7.
+✓ GRU trained
+Training CNN-LSTM (12 epochs)...
+C:\Users\Asus\crypto-venv\Lib\site-packages\keras\src\layers\convolutional\base_conv.py:113: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
+  super().__init__(activity_regularizer=activity_regularizer, **kwargs)
+Epoch 1/12
+96/96 - 7s - 77ms/step - loss: 0.0036 - val_loss: 0.0229
+Epoch 2/12
+96/96 - 3s - 35ms/step - loss: 0.0030 - val_loss: 0.0236
+Epoch 3/12
+96/96 - 3s - 34ms/step - loss: 0.0021 - val_loss: 0.0245
+Epoch 4/12
+96/96 - 3s - 33ms/step - loss: 0.0018 - val_loss: 0.0241
+Epoch 5/12
+96/96 - 3s - 33ms/step - loss: 0.0015 - val_loss: 0.0218
+Epoch 6/12
+96/96 - 3s - 33ms/step - loss: 0.0014 - val_loss: 0.0210
+Epoch 7/12
+96/96 - 3s - 30ms/step - loss: 0.0012 - val_loss: 0.0106
+Epoch 8/12
+96/96 - 3s - 30ms/step - loss: 0.0012 - val_loss: 0.0144
+Epoch 9/12
+96/96 - 3s - 27ms/step - loss: 9.2469e-04 - val_loss: 0.0137
+Epoch 10/12
+96/96 - 3s - 28ms/step - loss: 7.5825e-04 - val_loss: 0.0125
+Epoch 11/12
+96/96 - 3s - 26ms/step - loss: 7.2180e-04 - val_loss: 0.0107
+Epoch 11: early stopping
+Restoring model weights from the end of the best epoch: 7.
+✓ CNN-LSTM trained
+Training Transformer (12 epochs)...
+Epoch 1/12
+96/96 - 7s - 74ms/step - loss: 0.0068 - val_loss: 0.1349
+Epoch 2/12
+96/96 - 3s - 27ms/step - loss: 0.0099 - val_loss: 0.0725
+Epoch 3/12
+96/96 - 3s - 27ms/step - loss: 0.0089 - val_loss: 0.2224
+Epoch 4/12
+96/96 - 3s - 27ms/step - loss: 0.0065 - val_loss: 0.2102
+Epoch 5/12
+96/96 - 3s - 26ms/step - loss: 0.0072 - val_loss: 0.0656
+Epoch 6/12
+96/96 - 2s - 26ms/step - loss: 0.0075 - val_loss: 0.1332
+Epoch 7/12
+96/96 - 2s - 26ms/step - loss: 0.0084 - val_loss: 0.1316
+Epoch 8/12
+96/96 - 2s - 26ms/step - loss: 0.0078 - val_loss: 0.0544
+Epoch 9/12
+96/96 - 2s - 26ms/step - loss: 0.0090 - val_loss: 0.0834
+Epoch 10/12
+96/96 - 2s - 26ms/step - loss: 0.0068 - val_loss: 0.0354
+Epoch 11/12
+96/96 - 2s - 26ms/step - loss: 0.0058 - val_loss: 0.0468
+Epoch 12/12
+96/96 - 3s - 28ms/step - loss: 0.0077 - val_loss: 0.0430
+Restoring model weights from the end of the best epoch: 10.
+✓ Transformer trained
+Training Temporal Fusion (12 epochs)...
+Epoch 1/12
+96/96 - 11s - 120ms/step - loss: 0.0043 - val_loss: 0.0970
+Epoch 2/12
+96/96 - 4s - 46ms/step - loss: 0.0092 - val_loss: 0.1088
+Epoch 3/12
+96/96 - 4s - 47ms/step - loss: 0.0067 - val_loss: 0.0875
+Epoch 4/12
+96/96 - 4s - 45ms/step - loss: 0.0041 - val_loss: 0.0847
+Epoch 5/12
+96/96 - 5s - 48ms/step - loss: 0.0063 - val_loss: 0.0502
+Epoch 6/12
+96/96 - 5s - 49ms/step - loss: 0.0047 - val_loss: 0.0309
+Epoch 7/12
+96/96 - 5s - 48ms/step - loss: 0.0036 - val_loss: 0.0227
+Epoch 8/12
+96/96 - 5s - 47ms/step - loss: 0.0025 - val_loss: 0.0349
+Epoch 9/12
+96/96 - 4s - 46ms/step - loss: 0.0034 - val_loss: 0.0170
+Epoch 10/12
+96/96 - 4s - 45ms/step - loss: 0.0020 - val_loss: 0.0147
+Epoch 11/12
+96/96 - 4s - 45ms/step - loss: 0.0017 - val_loss: 0.0127
+Epoch 12/12
+96/96 - 5s - 49ms/step - loss: 0.0015 - val_loss: 0.0123
+Restoring model weights from the end of the best epoch: 12.
+✓ Temporal Fusion trained
+Training XGBoost...
+✓ XGBoost trained
+Training Meta-Learner...
+✓ Meta-Learner trained
+============================================================
+MODEL PERFORMANCE (held-out test set)
+============================================================
+RMSE        : $6,339.93
+MAE         : $5,232.22
+MAPE        : 7.12%
+R2          : 0.7883
+Directional : 35.46%
+F1 Score    : 35.43%
+Duration    : 8.0 min
+============================================================
+Saving models...
+============================================================
+ALL MODELS SAVED SUCCESSFULLY
+============================================================
+Models location: C:\Users\Asus\OneDrive\Documents\Default Project\Cryptocurrency_price_forecasting_final\models
+Total: 5 neural networks + XGBoost + Meta-ensemble
+↻ Reloading freshly trained models into the web app...
+✅ Models reloaded. Predictions now use the new weights.

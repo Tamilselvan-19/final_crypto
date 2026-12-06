@@ -89,21 +89,32 @@ Free Sentiment Sources
 
 ### Prerequisites
 
-- Python 3.9+
+- Python 3.10+ (tested on **Python 3.13** with **TensorFlow 2.20**)
 - pip
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Tamilselvan-19/final_crypto.git
-cd final_crypto
+git clone https://github.com/Tamilselvan-19/Cryptocurrency_price_forecasting_final.git
+cd Cryptocurrency_price_forecasting_final
 ```
 
 ### 2. Install dependencies
 
 ```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+
 pip install -r requirements.txt
 ```
+
+> **Windows note:** TensorFlow contains very long paths. If `pip install` fails
+> with an `OSError` mentioning Windows Long Path support, create the virtual
+> environment at a short path instead (for example
+> `py -3.13 -m venv C:\crypto-venv`) or enable long-path support in Windows.
 
 <details>
 <summary>Core dependencies</summary>
@@ -113,22 +124,23 @@ flask
 yfinance
 pandas
 numpy
-tensorflow>=2.10
+tensorflow>=2.20
 xgboost
 scikit-learn
 joblib
 ta
 requests
+waitress
 ```
 
 </details>
 
 ### 3. Train the models
 
-> ⚠️ This step downloads ~5 years of BTC-USD data and trains 6 models. Allow 10–30 minutes depending on your hardware.
+> ⚠️ This step downloads BTC-USD history and trains 5 neural networks + XGBoost + a meta-learner. Allow 10–30 minutes on a CPU.
 
 ```bash
-python train_models.py
+python train_models.py --epochs 12
 ```
 
 Trained models are saved to `models/`:
@@ -143,22 +155,64 @@ models/
 ├── xgb_model.pkl
 ├── meta_model.pkl
 ├── scaler.save
-└── model_config.pkl
+├── model_config.pkl
+├── metrics.json          # Held-out test metrics shown in the dashboard
+└── training.log          # Output of the most recent training run
 ```
 
 ### 4. Run the web app
 
+Development server:
+
 ```bash
 python app.py
+```
+
+Production-style server (Waitress):
+
+```bash
+python serve.py
 ```
 
 Open your browser at **[http://localhost:5000](http://localhost:5000)**
 
 ---
 
+## 🧠 Train From the Dashboard
+
+The dashboard has a **🚀 Train Models** button. Click it to retrain the whole
+ensemble with fresh data, without touching the terminal:
+
+1. Pick the number of epochs (default `12`, max `50`).
+2. Click **Train Models**. The Flask app launches `train_models.py` in a
+   separate process, so the web server stays responsive.
+3. Watch live progress, the current stage/model, and the full training log in
+   the panel.
+4. On success, the new weights are **hot-reloaded** into the running app and
+   the held-out test metrics (R², MAPE, MAE, RMSE, directional accuracy, F1)
+   appear above the log.
+5. A page reload reconnects to a training run that is already in progress.
+
+> The models are evaluated on a chronological **80 / 10 / 10** train / meta /
+> test split. The meta-learner is trained on out-of-sample base predictions,
+> and the reported metrics come from the untouched final 10%. After evaluation,
+> the meta-learner is **refit on the most recent out-of-sample windows** for
+> deployment (reported metrics remain from the pre-refit evaluation).
+
+### Fast meta-only refresh
+
+When new candles arrive, you can refresh just the meta-learner without
+retraining the five neural networks:
+
+```bash
+python train_models.py --refit-meta-only
+```
+
+---
+
 ## 🖥️ Web Interface
 
-Enter a crypto symbol (e.g. `BTC-USD`, `ETH-USD`, `SOL-USD`) and the number of forecast days (1–30). The dashboard displays:
+Enter the symbol the models were trained on (`BTC-USD` in the shipped build) and the number of forecast days (1–30). Bare tickers are expanded automatically, so `BTC` and `BTCUSD` both become `BTC-USD`. The dashboard refuses other symbols with a clear error, because a model trained on one coin produces meaningless prices for another. The dashboard displays:
 
 - Current price vs. predicted price
 - 60-day historical price chart with prediction overlay
@@ -166,6 +220,9 @@ Enter a crypto symbol (e.g. `BTC-USD`, `ETH-USD`, `SOL-USD`) and the number of f
 - CoinGecko + Reddit sentiment scores
 - Technical sentiment breakdown (RSI, MACD, EMA trend)
 - Individual model predictions from all 6 base models
+
+The **🧠 Model Training** panel below the prediction form lets you retrain the
+ensemble on demand and watch the output live.
 
 ---
 
@@ -184,22 +241,30 @@ Run a prediction for a given symbol.
 
 **Example:**
 ```bash
-curl "http://localhost:5000/api/predict/ETH-USD?days=14"
+curl "http://localhost:5000/api/predict/BTC-USD?days=14"
+```
+
+Requesting a symbol other than the trained one (currently `BTC-USD`) returns
+`400` with an explanatory message. To serve another coin, retrain and restart:
+
+```bash
+python train_models.py --symbol ETH-USD --epochs 12
+python serve.py
 ```
 
 **Response fields:**
 ```json
 {
-  "symbol": "ETH-USD",
-  "current_price": 3450.12,
-  "predicted_price": 3521.88,
-  "future_prices": [3480.0, 3495.1, "..."],
+  "symbol": "BTC-USD",
+  "current_price": 46674.12,
+  "predicted_price": 49167.88,
+  "future_prices": [49200.0, 49350.5, "..."],
   "news_sentiment": { "score": 0.18, "label": "Bullish 📈", "percent": 59 },
   "technical_sentiment": { "score": 0.22, "label": "Bullish 📈" },
   "combined_sentiment": { "score": 0.20, "percent": 60 },
   "individual_predictions": {
-    "lstm": 3515.0, "gru": 3510.5, "cnn": 3530.2,
-    "transformer": 3498.7, "fusion": 3525.1, "xgb": 3490.3
+    "lstm": 49015.0, "gru": 48850.5, "cnn": 49330.2,
+    "transformer": 48798.7, "fusion": 49225.1, "xgb": 48690.3
   }
 }
 ```
@@ -222,6 +287,68 @@ Returns the 10 most recent predictions for a specific symbol.
 
 ```bash
 curl "http://localhost:5000/api/blockchain/SOL-USD"
+```
+
+---
+
+### `POST /api/train`
+
+Starts a background training run (BTC-USD) and returns immediately.
+
+```bash
+curl -X POST "http://localhost:5000/api/train" \
+  -H "Content-Type: application/json" \
+  -d '{"epochs": 12}'
+```
+
+Returns `202 Accepted` with `{"status": "started", "epochs": 12}`.
+Returns `409 Conflict` if a run is already in progress, and `400` if
+`epochs` is outside `1–50`.
+
+---
+
+### `GET /api/train/status`
+
+Live training state used by the dashboard.
+
+```bash
+curl "http://localhost:5000/api/train/status"
+```
+
+**Response fields:**
+
+```json
+{
+  "status": "running",
+  "progress": 47.5,
+  "stage": "CNN-LSTM",
+  "message": "CNN-LSTM epoch 4/12",
+  "epochs": 12,
+  "started_at": "2026-12-06T10:00:00",
+  "finished_at": null,
+  "error": null,
+  "metrics": null,
+  "logs": ["...", "..."],
+  "log_count": 132,
+  "models_loaded": true
+}
+```
+
+When `status` becomes `success`, `metrics` contains the held-out test results
+(R², MAPE, MAE, RMSE, directional accuracy, F1, duration, sample counts).
+
+---
+
+### `GET /api/health`
+
+Readiness probe for deployment platforms.
+
+```bash
+curl "http://localhost:5000/api/health"
+```
+
+```json
+{"status": "ok", "models_loaded": true, "training": "idle", "chain_valid": true}
 ```
 
 ---
@@ -250,20 +377,38 @@ print(message)  # "Chain valid"
 
 ```
 final_crypto/
-├── app.py                  # Flask app, routes, prediction pipeline
-├── train_models.py         # Full training script for all 6 models
+├── app.py                  # Flask app, routes, prediction pipeline, training API
+├── train_models.py         # Full training script for all models
+├── serve.py                # Waitress production entry point
 ├── blockchain.py           # SHA-256 prediction blockchain
 ├── config.py               # Paths, hyperparameters, feature list
 ├── templates/
-│   └── index.html          # Frontend dashboard
+│   └── index.html          # Frontend dashboard (predict + Train button + live log)
 ├── models/                 # Saved model files (auto-generated after training)
 ├── blockchain/             # Prediction chain JSON (auto-generated)
+├── Dockerfile              # Container deployment
+├── Procfile                # Render / Railway / Heroku process definition
 └── requirements.txt
 ```
 
 ---
 
 ## 🎯 Supported Cryptocurrencies
+
+The shipped models are trained on **BTC-USD only**. A model learns the price
+scale and dynamics of the coin it was trained on, so the dashboard and
+`/api/predict` reject other symbols instead of returning a misleading price.
+
+To forecast a different coin, retrain with the CLI (the dashboard Train button
+always retrains BTC-USD):
+
+```bash
+python train_models.py --symbol ETH-USD --epochs 12
+```
+
+Then restart the app (`python serve.py`); it picks up the symbol stored in
+`models/model_config.pkl`. The table below lists the sentiment mappings used for
+each supported ticker:
 
 | Symbol | CoinGecko ID | Reddit Subreddit |
 |---|---|---|
@@ -276,7 +421,8 @@ final_crypto/
 | `LTC-USD` | litecoin | r/litecoin |
 | `DOT-USD` | polkadot | r/polkadot |
 
-Any `yfinance`-supported ticker (e.g. `DOGE-USD`, `MATIC-USD`) can also be used; sentiment will fall back to Bitcoin data.
+Any `yfinance`-supported ticker (e.g. `DOGE-USD`, `MATIC-USD`) can also be
+trained; sentiment will fall back to Bitcoin data.
 
 ---
 
@@ -286,26 +432,62 @@ Edit `config.py` to adjust training behaviour:
 
 ```python
 WINDOW     = 90   # Lookback window (days) for sequence input
-EPOCHS     = 1    # Training epochs (increase for better accuracy)
+EPOCHS     = 12   # Default epochs for the dashboard Train button
+MAX_EPOCHS = 50   # Upper bound accepted by the UI / API
 BATCH_SIZE = 32   # Mini-batch size
 ```
 
-> 💡 Setting `EPOCHS = 50` with early stopping (`patience=10`) typically yields the best results.
+> 💡 The dashboard lets you override epochs per run (1–50). Early stopping with
+> `patience=4` stops a model when validation loss stops improving.
 
 ---
 
 ## 📊 Model Evaluation Metrics
 
-After training, the console outputs:
+After training, the console and the dashboard show metrics from the untouched
+held-out test split:
 
 | Metric | Description |
 |---|---|
-| **RMSE** | Root Mean Squared Error (scaled) |
-| **MAE** | Mean Absolute Error |
+| **RMSE** | Root Mean Squared Error in USD |
+| **MAE** | Mean Absolute Error in USD |
 | **MAPE** | Mean Absolute Percentage Error |
 | **R²** | Coefficient of determination |
 | **Directional Accuracy** | % of correctly predicted up/down moves |
 | **F1 Score** | Balance of precision/recall on direction classification |
+
+---
+
+## 🚀 Deployment
+
+### Local production server
+
+```bash
+python serve.py
+```
+
+This uses [Waitress](https://docs.pylonsproject.org/projects/waitress/) and
+respects `HOST`, `PORT`, and `WEB_THREADS` environment variables.
+
+### Docker
+
+```bash
+docker build -t crypto-forecaster .
+docker run -p 5000:5000 -v "$PWD/models:/app/models" crypto-forecaster
+```
+
+Mounting `models/` keeps trained weights (and models produced by the dashboard
+Train button) across container restarts.
+
+### Render / Railway / Heroku
+
+The included `Procfile` runs `python serve.py`. Set the start command to that
+if the platform does not read Procfiles automatically. TensorFlow needs at
+least ~1 GB of RAM, so choose a plan that provides it.
+
+> ⚠️ Deployment filesystems are often ephemeral. Train once from the dashboard,
+> then either mount a persistent volume for `models/` or bake trained models
+> into the image.
 
 ---
 

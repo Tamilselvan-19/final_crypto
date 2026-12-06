@@ -1,0 +1,14 @@
+.git
+.gitignore
+.venv
+venv
+env
+__pycache__
+*.pyc
+*.pyo
+blockchain/*.json
+models/training.log
+Images
+Review3.ppt.pptx
+.DS_Store
+Thumbs.db

@@ -28,12 +28,14 @@ MODEL_PATHS = {
     'xgb': MODELS_DIR / "xgb_model.pkl",
     'meta': MODELS_DIR / "meta_model.pkl",
     'scaler': MODELS_DIR / "scaler.save",
-    'config': MODELS_DIR / "model_config.pkl"
+    'config': MODELS_DIR / "model_config.pkl",
+    'metrics': MODELS_DIR / "metrics.json"
 }
 
 BLOCKCHAIN_FILE = BLOCKCHAIN_DIR / "prediction_chain.json"
 
 # Training configuration
 WINDOW = 90
-EPOCHS = 1  # Optimal for your system
+EPOCHS = 12          # Default epochs used by the dashboard "Train" button
+MAX_EPOCHS = 50      # Upper bound accepted from the dashboard/API
 BATCH_SIZE = 32

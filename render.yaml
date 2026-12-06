@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: cryptocurrency-price-forecasting-final
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python serve.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: WEB_THREADS
+        value: "1"
+      - key: TF_CPP_MIN_LOG_LEVEL
+        value: "2"

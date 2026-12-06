@@ -1,0 +1,19 @@
+{
+  "symbol": "BTC-USD",
+  "epochs": 12,
+  "window": 90,
+  "features": 18,
+  "trained_at": "2026-12-06T22:13:10",
+  "duration_seconds": 477.8,
+  "train_samples": 3391,
+  "meta_samples": 424,
+  "test_samples": 424,
+  "rmse": 6339.925836051934,
+  "mae": 5232.219370623973,
+  "mape": 0.07119395125552985,
+  "r2": 0.7883302791072666,
+  "directional_accuracy": 0.3546099290780142,
+  "f1": 0.35428571428571426,
+  "meta_refit": true,
+  "latest_prediction": 47555.47
+}

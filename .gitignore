@@ -12,12 +12,15 @@ __pycache__/
 models/*.keras
 models/*.pkl
 models/*.save
+models/metrics.json
+models/training.log
 
 # Blockchain data
 blockchain/*.json
 
 # Virtual environment
 venv/
+.venv/
 env/
 
 # IDE
